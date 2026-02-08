@@ -22,7 +22,6 @@ function szinez() {
     }
 }
 
-
 function szelektorParamterValtozas(kuldo, mi_valtozott) {
     document.getElementById(mi_valtozott).innerHTML = kuldo.value;
 }
