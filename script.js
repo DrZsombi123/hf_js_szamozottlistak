@@ -1,11 +1,11 @@
 function letrehoz() {
     const div = document.getElementById("DIV_generalt_lista");
-    const lista = document.createElement("ol");
-    div.appendChild(lista);
+    const ol = document.createElement("ol");
+    div.appendChild(ol);
     const darab = document.getElementById("elemek_szam").value;
     for (let index = 0; index < darab; index++) {
         const li = document.createElement("li");
-        lista.appendChild(li);
+        ol.appendChild(li);
     }
 }
 
@@ -13,7 +13,9 @@ function szinez() {
     const nth_first = document.getElementById("nth_first").value;
     const nth_n = document.getElementById("nth_n").value;
     const szin = document.getElementById("szinek_listaja").value;
-    const listaElemek = document.querySelectorAll("ol li");
+    const div = document.getElementById("DIV_generalt_lista");
+    const listaElemek = div.getElementsByTagName("li");
+    if (nth_n <= 0) return;
     for (let index = 0; index < listaElemek.length; index++) {
         const pozicio = index + 1;
         if (pozicio >= nth_first && (pozicio - nth_first) % nth_n === 0) {
